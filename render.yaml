@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: sistema-gestion-aip
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements-cloud.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /_health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: AIP_DATA_DIR
+        value: /var/data
+      - key: AIP_TIMEZONE
+        value: America/Lima
+      - key: AIP_HTTPS
+        value: "1"
+      - key: AIP_PROXY_FIX
+        value: "1"
+      - key: AIP_REQUIRE_INITIAL_ADMIN_PASSWORD
+        value: "1"
+      - key: AIP_ADMIN_INITIAL_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+    disk:
+      name: aip-data
+      mountPath: /var/data
+      sizeGB: 1

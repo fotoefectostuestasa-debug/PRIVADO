@@ -1,0 +1,67 @@
+SISTEMA DE GESTIÓN AIP - PUBLICAR EN INTERNET
+==============================================
+
+¿QUÉ PERMITE ESTA VERSIÓN?
+- Los docentes pueden entrar desde cualquier ubicación y conexión a Internet.
+- No necesitan instalar una aplicación: ingresan desde Chrome u otro navegador.
+- Se conserva el registro de asistencia, clases y documentos enviados.
+- La fecha y hora de los registros se guardan con la zona horaria de Perú.
+- El administrador mantiene el control de docentes, asistencias y archivos.
+- HTTPS, cookies seguras y clave secreta se configuran para el alojamiento.
+
+IMPORTANTE: el sistema local no queda automáticamente publicado al descomprimirlo.
+Para disponer de una dirección pública hay que crear el alojamiento. Este paquete incluye
+la configuración render.yaml para Render. El alta de la cuenta y la conexión del repositorio
+requieren que el administrador ingrese a sus propias cuentas; no se pueden hacer desde este ZIP.
+
+PASOS PARA PUBLICARLO EN RENDER
+1. Crea una cuenta en GitHub y un repositorio PRIVADO nuevo.
+2. Descomprime sistema_gestion_aip_python_internet.zip en tu computadora.
+3. Sube todos los archivos y carpetas de aip_python al repositorio privado de GitHub.
+   El archivo render.yaml debe quedar en la raíz del repositorio, al mismo nivel que app.py.
+4. Crea una cuenta en https://render.com e inicia sesión.
+5. En Render selecciona New > Blueprint y conecta tu repositorio privado.
+6. Render detectará render.yaml. Al solicitar el valor de AIP_ADMIN_INITIAL_PASSWORD,
+   escribe una contraseña nueva y fuerte de al menos 12 caracteres. Guárdala en un lugar seguro.
+7. Confirma la creación. La configuración usa un servicio Starter y un disco persistente
+   de 1 GB montado en /var/data. No cambies ni elimines ese disco: allí viven la base de datos
+   y los documentos que suban los docentes.
+8. Cuando Render indique que el servicio está Live, abre la URL HTTPS que termina en
+   .onrender.com. Esa será la dirección para todos los docentes.
+9. Ingresa con usuario admin y la contraseña inicial que configuraste en el paso 6.
+   El sistema exigirá cambiarla en el primer ingreso.
+10. Registra a los docentes desde el panel y comparte con cada uno su usuario DNI y su
+    contraseña temporal por un canal privado.
+
+COSTO Y ALMACENAMIENTO
+- Esta configuración usa un plan de alojamiento de pago porque necesita un disco persistente.
+- Render indica actualmente un servicio Starter desde aproximadamente US$ 7 al mes y discos
+  persistentes desde US$ 0.25 por GB al mes. Los precios pueden cambiar y pueden aplicarse
+  impuestos u otros cargos. Revisa el precio final en Render antes de confirmar.
+- No uses un servicio gratuito con almacenamiento efímero para esta versión: los registros
+  y archivos locales podrían perderse al reiniciar o volver a desplegar el servicio.
+
+USO DESDE CUALQUIER LUGAR
+1. El docente abre la URL HTTPS del sistema desde su celular, tableta o computadora.
+2. Inicia sesión con su DNI y contraseña.
+3. Marca su asistencia una vez al día y registra los datos de su clase.
+4. Adjunta su archivo PDF, DOC o DOCX y lo envía al administrador.
+5. El administrador ingresa a la misma dirección y revisa los envíos.
+
+SEGURIDAD Y ALCANCE
+- Cada docente solo puede consultar sus propios registros y descargar sus propios documentos.
+- El administrador puede consultar y descargar los documentos de todos los docentes.
+- La asistencia registra la fecha y hora del servidor con zona horaria America/Lima.
+- El sistema permite marcar asistencia por Internet desde cualquier lugar; NO verifica GPS,
+  ubicación física ni que el docente se encuentre dentro de la institución. Si la institución
+  requiere control de ubicación, debe definirse una política expresa y una validación adicional.
+- Mantén el repositorio privado. Nunca subas claves reales ni compartas la contraseña de admin.
+- Descarga copias de seguridad del disco/base de datos y conserva los archivos importantes.
+- SQLite está configurado para una sola instancia del servidor web; no escales a varias
+  instancias sin migrar primero la base de datos a PostgreSQL y los archivos a almacenamiento
+  compartido/objeto.
+
+USO LOCAL EN WINDOWS
+- El archivo run_windows.bat sigue funcionando para pruebas locales.
+- Para Windows se instala Flask desde requirements.txt. Gunicorn está separado en
+  requirements-cloud.txt porque se usa en el alojamiento Linux.

@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Datos privados generados durante la ejecución
+instance/
+uploads/*
+!uploads/.gitkeep
+
+# Entornos y configuración local
+.env
+.env.*
